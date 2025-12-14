@@ -1,0 +1,269 @@
+ <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Anurag Family Restaurant - Azamgarh</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style> :root { --primary: #d97706; --primary-hover: #b45309; } body { font-family: 'Poppins', sans-serif; background-color: #0f0f0f; color: #f3f4f6; overflow-x: hidden; } h1, h2, h3, .serif-font { font-family: 'Playfair Display', serif; } .text-theme { color: var(--primary); } .bg-theme { background-color: var(--primary); } .hover-text-theme:hover { color: var(--primary); } .hover-bg-theme:hover { background-color: var(--primary); } .border-theme { border-color: var(--primary); } .hover-border-theme:hover { border-color: var(--primary); } .btn-primary { background-color: var(--primary); color: white; transition: all 0.3s ease; } .btn-primary:hover { background-color: var(--primary-hover); transform: scale(1.05); } html { scroll-behavior: smooth; } ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #1a1a1a; } ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; } #canvas-container { width: 100%; height: 70vh; position: relative; overflow: hidden; background: radial-gradient(circle at center, #2a1a0a 0%, #000000 100%); } .menu-card { background: #1a1a1a; border-radius: 1rem; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.05); } .menu-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px -5px rgba(var(--primary), 0.2); border-color: var(--primary); } .menu-image-container { height: 200px; overflow: hidden; position: relative; } .menu-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; } .menu-card:hover .menu-image { transform: scale(1.1); } .nav-link { position: relative; } .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: var(--primary); transition: width 0.3s; } .nav-link:hover::after { width: 100%; } #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; } #mobile-menu.open { max-height: 300px; opacity: 1; } .color-switcher { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 100; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 20px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1); } .color-btn { width: 25px; height: 25px; border-radius: 50%; margin: 5px 0; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s; } .color-btn:hover { transform: scale(1.2); border-color: white; } </style></head><body class="text-gray-100"><div class="color-switcher flex flex-col items-center"><button class="color-btn bg-amber-600" onclick="changeTheme('#d97706', 0xd97706)" title="Amber"></button><button class="color-btn bg-red-600" onclick="changeTheme('#dc2626', 0xdc2626)" title="Spicy Red"></button><button class="color-btn bg-blue-600" onclick="changeTheme('#2563eb', 0x2563eb)" title="Cool Blue"></button><button class="color-btn bg-green-600" onclick="changeTheme('#16a34a', 0x16a34a)" title="Fresh Green"></button></div><nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-20"><div class="flex-shrink-0 flex items-center gap-2"><i class="fa-solid fa-utensils text-theme text-2xl"></i><span class="serif-font text-2xl font-bold text-white tracking-wider">Anurag</span></div><div class="hidden md:block"><div class="ml-10 flex items-baseline space-x-8"><a href="#home" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover-text-theme transition-colors">Home</a><a href="#menu" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover-text-theme transition-colors">Menu</a><a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover-text-theme transition-colors">Contact</a></div></div><div class="md:hidden"><button id="mobile-menu-btn" class="text-white hover-text-theme p-2 focus:outline-none"><i class="fa-solid fa-bars text-xl"></i></button></div></div></div><div id="mobile-menu" class="md:hidden bg-black/95 backdrop-blur-xl border-b border-white/10"><div class="px-2 pt-2 pb-3 space-y-1 sm:px-3"><a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover-text-theme">Home</a><a href="#menu" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover-text-theme">Menu</a><a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover-text-theme">Contact</a></div></div></nav><section id="home" class="relative pt-20"><div id="canvas-container"></div><div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 px-4 text-center mt-10"><h3 id="hero-greeting" class="text-2xl md:text-3xl text-white/90 serif-font italic mb-4">Welcome</h3><span class="text-theme font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-2 animate-pulse">Welcome to Azamgarh's Finest</span><h1 class="serif-font text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 drop-shadow-lg leading-tight"> Anurag Family <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Restaurant</span></h1><p class="text-gray-300 text-base md:text-xl max-w-2xl mb-8 drop-shadow-md px-4"> Taste the tradition in every bite. Authentic flavors served with love. </p><a href="#menu" class="pointer-events-auto btn-primary font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg text-sm md:text-base"> Explore Menu </a></div><div class="absolute bottom-0 w-full h-32 bg-gradient-to-t from-[#0f0f0f] to-transparent pointer-events-none"></div></section><section id="menu" class="py-16 relative bg-[#0f0f0f]"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12"><span class="text-theme uppercase tracking-widest text-xs font-bold">Our Delicacies</span><h2 class="serif-font text-3xl md:text-5xl text-white mt-2 mb-6">Featured Menu</h2><div class="flex justify-center flex-wrap gap-2 md:gap-4 text-sm text-gray-400 pb-4"><button onclick="filterMenu('all')" class="filter-btn active px-4 py-2 rounded-full border border-theme bg-theme text-white font-medium shadow-lg transition-all" data-filter="all">All</button><button onclick="filterMenu('veg')" class="filter-btn px-4 py-2 rounded-full border border-white/10 hover-border-theme hover-text-theme transition-all" data-filter="veg">Veg</button><button onclick="filterMenu('tandoor')" class="filter-btn px-4 py-2 rounded-full border border-white/10 hover-border-theme hover-text-theme transition-all" data-filter="tandoor">Tandoor</button><button onclick="filterMenu('chinese')" class="filter-btn px-4 py-2 rounded-full border border-white/10 hover-border-theme hover-text-theme transition-all" data-filter="chinese">Chinese</button></div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid"><div class="menu-card group" data-category="veg tandoor"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Paneer Tikka" class="menu-image"><div class="absolute top-4 right-4 bg-theme text-white text-xs font-bold px-2 py-1 rounded">STARTER</div></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Paneer Tikka</h3><span class="text-theme font-bold">₹220</span></div><p class="text-gray-400 text-sm mb-4">Fresh cottage cheese marinated in yogurt and spices, grilled to perfection in a tandoor.</p></div></div><div class="menu-card group" data-category="veg"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Butter Masala" class="menu-image"><div class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">BESTSELLER</div></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Paneer Butter Masala</h3><span class="text-theme font-bold">₹280</span></div><p class="text-gray-400 text-sm mb-4">Rich, creamy, and mildly sweet gravy made with butter, tomatoes, cashews, and spices.</p></div></div><div class="menu-card group" data-category="veg"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Biryani" class="menu-image"></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Veg Dum Biryani</h3><span class="text-theme font-bold">₹240</span></div><p class="text-gray-400 text-sm mb-4">Aromatic basmati rice cooked with fresh mixed vegetables and authentic whole spices.</p></div></div><div class="menu-card group" data-category="veg tandoor"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Naan" class="menu-image"></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Garlic Naan</h3><span class="text-theme font-bold">₹55</span></div><p class="text-gray-400 text-sm mb-4">Soft Indian flatbread topped with minced garlic and coriander, baked in a clay oven.</p></div></div><div class="menu-card group" data-category="veg"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kebab" class="menu-image"></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Hara Bhara Kebab</h3><span class="text-theme font-bold">₹180</span></div><p class="text-gray-400 text-sm mb-4">Healthy and delicious patties made with spinach, peas, and potatoes.</p></div></div><div class="menu-card group" data-category="chinese veg"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Noodles" class="menu-image"><div class="absolute top-4 right-4 bg-theme text-white text-xs font-bold px-2 py-1 rounded">NEW</div></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Veg Hakka Noodles</h3><span class="text-theme font-bold">₹160</span></div><p class="text-gray-400 text-sm mb-4">Stir-fried noodles with crunchy vegetables, soy sauce, and mild spices.</p></div></div><div class="menu-card group" data-category="veg"><div class="menu-image-container"><img src="https://images.unsplash.com/photo-1589119908995-c6837fa14848?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Gulab Jamun" class="menu-image"><div class="absolute top-4 right-4 bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded">SWEET</div></div><div class="p-6"><div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-white hover-text-theme transition-colors">Gulab Jamun</h3><span class="text-theme font-bold">₹80</span></div><p class="text-gray-400 text-sm mb-4">Classic Indian sweet made of fried milk solids soaked in rose-flavored sugar syrup.</p></div></div></div><div class="text-center mt-12"><a href="#" class="inline-block border border-white/20 text-white px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all">View Full Menu</a></div></div></section><section id="contact" class="bg-black py-16 border-t border-white/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-2 gap-12"><div><h2 class="serif-font text-3xl text-white mb-6">Visit Us</h2><p class="text-gray-400 mb-6 leading-relaxed"> We are located in the heart of Azamgarh. Come join us for a memorable dining experience with your loved ones. </p><div class="space-y-4"><div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-theme flex-shrink-0"><i class="fa-solid fa-location-dot"></i></div><div><h4 class="text-white font-bold">Address</h4><p class="text-gray-400">Civil Lines, Near Chowk, Azamgarh, Uttar Pradesh - 276001</p></div></div><div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-theme flex-shrink-0"><i class="fa-solid fa-phone"></i></div><div><h4 class="text-white font-bold">Phone</h4><p class="text-gray-400">+91 98765 43210</p></div></div><div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-theme flex-shrink-0"><i class="fa-solid fa-clock"></i></div><div><h4 class="text-white font-bold">Hours</h4><p class="text-gray-400">Mon-Sun: 11:00 AM - 11:00 PM</p></div></div></div></div><div class="rounded-2xl overflow-hidden h-64 md:h-80 relative bg-[#2a2a2a] group shadow-lg shadow-white/5"><iframe width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(92%) contrast(83%); opacity: 0.7;" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Azamgarh%2C%20Uttar%20Pradesh&t=&z=13&ie=UTF8&iwloc=&output=embed" class="group-hover:opacity-100 transition-opacity duration-500"></iframe><div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:hidden"><span class="bg-black/70 text-white px-4 py-2 rounded-lg backdrop-blur-sm">View on Map</span></div></div></div><div class="mt-16 pt-8 border-t border-white/5 text-center text-gray-500 text-sm"><p>© 2025 Anurag Family Restaurant. All Rights Reserved.</p></div></div></section>
+
+    <script>
+        // Global variables for Three.js objects we need to update
+        let sceneLights = [];
+        let particlesMaterial = null;
+
+        // --- GREETING LOGIC ADDED HERE ---
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greetingEl = document.getElementById('hero-greeting');
+            let greeting = "Welcome";
+
+            if (hour >= 5 && hour < 12) greeting = "Good Morning";
+            else if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+            else if (hour >= 17 && hour < 23) greeting = "Good Evening";
+            
+            if(greetingEl) greetingEl.innerText = greeting;
+        }
+        // Call immediately
+        updateGreeting();
+
+        // Theme Changer Logic
+        function changeTheme(colorHex, threeColorHex) {
+            // Update CSS Variable
+            document.documentElement.style.setProperty('--primary', colorHex);
+            document.documentElement.style.setProperty('--primary-hover', colorHex); // Simplify for now
+
+            // Update Three.js lights
+            if (sceneLights.length > 0) {
+                sceneLights.forEach(light => {
+                    light.color.setHex(threeColorHex);
+                });
+            }
+        }
+
+        // Menu Filter Logic
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update Active Button Style
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-theme', 'text-white', 'border-theme');
+                btn.classList.add('border-white/10', 'hover-border-theme', 'hover-text-theme');
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.remove('border-white/10', 'hover-border-theme', 'hover-text-theme');
+                    btn.classList.add('bg-theme', 'text-white', 'border-theme');
+                }
+            });
+
+            // Filter Logic
+            cards.forEach(card => {
+                const categories = card.getAttribute('data-category');
+                if (category === 'all' || categories.includes(category)) {
+                    card.style.display = 'block';
+                    // Add animation reset
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Add fadeIn animation
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            menu.classList.toggle('open');
+            const icon = btn.querySelector('i');
+            if(menu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        btn.addEventListener('click', toggleMobileMenu);
+
+        // Three.js Implementation
+        window.onload = function() {
+            initThreeJS();
+        };
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            
+            // Fog for depth and focus
+            scene.fog = new THREE.FogExp2(0x0a0a0a, 0.04);
+
+            const camera = new THREE.PerspectiveCamera(70, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            camera.position.set(0, 3, 7);
+            camera.lookAt(0, 0, 0);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setPixelRatio(window.devicePixelRatio); 
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xd97706, 0.2); // Start with Amber hue
+            scene.add(ambientLight);
+            sceneLights.push(ambientLight);
+
+            // Warm spotlight from top
+            const spotLight = new THREE.SpotLight(0xd97706, 2);
+            spotLight.position.set(2, 8, 2);
+            spotLight.angle = Math.PI / 4;
+            spotLight.penumbra = 0.5;
+            spotLight.castShadow = true;
+            scene.add(spotLight);
+            sceneLights.push(spotLight);
+
+            // Rim light for the "Handi"
+            const rimLight = new THREE.PointLight(0xd97706, 1.5, 10);
+            rimLight.position.set(-5, 2, -2);
+            scene.add(rimLight);
+            sceneLights.push(rimLight);
+
+            // --- 3D Objects: "Golden Handi" (Biryani Pot) ---
+            const handiGroup = new THREE.Group();
+
+            // Materials
+            const copperMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xb87333, 
+                metalness: 0.8, 
+                roughness: 0.3,
+            });
+            const foodMaterial = new THREE.MeshStandardMaterial({ color: 0xffdb4d, roughness: 0.8 }); 
+
+            // 1. Pot Body (Sphere bottom)
+            const potGeo = new THREE.SphereGeometry(2.5, 64, 32, 0, Math.PI * 2, 0, Math.PI / 1.5);
+            const pot = new THREE.Mesh(potGeo, copperMaterial);
+            pot.rotation.x = Math.PI; 
+            pot.position.y = 0.5;
+            pot.castShadow = true;
+            pot.receiveShadow = true;
+            
+            // 2. Pot Neck/Rim
+            const neckGeo = new THREE.CylinderGeometry(2.4, 2.5, 0.5, 64, 1, true);
+            const neck = new THREE.Mesh(neckGeo, copperMaterial);
+            neck.position.y = 0.5;
+            
+            const rimGeo = new THREE.TorusGeometry(2.4, 0.15, 16, 64);
+            const rim = new THREE.Mesh(rimGeo, copperMaterial);
+            rim.rotation.x = Math.PI / 2;
+            rim.position.y = 0.75;
+
+            // 3. Food inside (Dome)
+            const foodGeo = new THREE.SphereGeometry(2.3, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+            const food = new THREE.Mesh(foodGeo, foodMaterial);
+            food.position.y = 0;
+            food.scale.y = 0.4;
+
+            handiGroup.add(pot);
+            handiGroup.add(neck);
+            handiGroup.add(rim);
+            handiGroup.add(food);
+
+            // 4. Handles (Torus segments)
+            const handleGeo = new THREE.TorusGeometry(0.8, 0.1, 16, 32, Math.PI);
+            const handle1 = new THREE.Mesh(handleGeo, copperMaterial);
+            handle1.position.set(2.6, 0, 0);
+            handle1.rotation.y = Math.PI / 2;
+            
+            const handle2 = new THREE.Mesh(handleGeo, copperMaterial);
+            handle2.position.set(-2.6, 0, 0);
+            handle2.rotation.y = -Math.PI / 2;
+            
+            handiGroup.add(handle1);
+            handiGroup.add(handle2);
+
+            scene.add(handiGroup);
+
+            // Steam Particles
+            const particleCount = 100;
+            const particlesGeometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const speeds = new Float32Array(particleCount); 
+
+            for(let i = 0; i < particleCount; i++) {
+                positions[i*3] = (Math.random() - 0.5) * 2; 
+                positions[i*3 + 1] = Math.random() * 3 + 1; 
+                positions[i*3 + 2] = (Math.random() - 0.5) * 2; 
+                speeds[i] = Math.random() * 0.02 + 0.01;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            particlesMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.1,
+                transparent: true,
+                opacity: 0.4,
+                blending: THREE.AdditiveBlending
+            });
+
+            const steamSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(steamSystem);
+
+            // Interaction variables
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - window.innerWidth / 2) * 0.001;
+                mouseY = (event.clientY - window.innerHeight / 2) * 0.001;
+            });
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Rotate Handi slowly
+                handiGroup.rotation.y += 0.005;
+                
+                // Tilt based on mouse
+                handiGroup.rotation.x = Math.max(-0.5, Math.min(0.5, mouseY * 0.5));
+                handiGroup.rotation.z = Math.max(-0.5, Math.min(0.5, mouseX * 0.5));
+
+                // Animate Steam
+                const positions = steamSystem.geometry.attributes.position.array;
+                for(let i = 0; i < particleCount; i++) {
+                    positions[i*3 + 1] += speeds[i]; // Move up
+                    
+                    // Reset if too high
+                    if(positions[i*3 + 1] > 4) {
+                        positions[i*3 + 1] = 1;
+                        positions[i*3] = (Math.random() - 0.5) * 2;
+                        positions[i*3 + 2] = (Math.random() - 0.5) * 2;
+                    }
+                }
+                steamSystem.geometry.attributes.position.needsUpdate = true;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize Handler
+            window.addEventListener('resize', () => {
+                camera.aspect = container.offsetWidth / container.offsetHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.offsetWidth, container.offsetHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+            });
+        }
+    </script>
+</body>
+</html>
